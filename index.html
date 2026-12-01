@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Carzzy Prank</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #000000;
+      font-family: 'Consolas', 'Courier New', monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+      text-align: center;
+      cursor: none;
+    }
+
+    #virus-alert {
+      color: #ff1a1a;
+      text-shadow: 0 0 12px rgba(255, 0, 0, 0.8);
+      padding: 20px;
+    }
+
+    #virus-title {
+      font-size: 3.2rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      animation: flicker 0.4s infinite alternate;
+    }
+
+    #virus-sub {
+      font-size: 1.4rem;
+      margin-top: 15px;
+      color: #ff4d4d;
+    }
+
+    #prank-message {
+      display: none;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 3.5rem;
+      font-weight: bold;
+    }
+
+    @keyframes flicker {
+      0% { opacity: 1; }
+      100% { opacity: 0.75; }
+    }
+  </style>
+</head>
+<body>
+  <div id="virus-alert">
+    <div id="virus-title">VIRUS INJECTED INTO SYSTEM</div>
+    <div id="virus-sub">&gt; Accessing C:\Users\... Stealing files &amp; deleting...</div>
+  </div>
+
+  <div id="prank-message">You got pranked! 😂</div>
+
+  <script>
+    // 1. After 4 seconds (4,000 ms): hide the red virus text so the screen goes pitch black
+    setTimeout(() => {
+      document.getElementById('virus-alert').style.display = 'none';
+
+      // 2. Wait 15 seconds in total blackness, then reveal the prank message
+      setTimeout(() => {
+        document.getElementById('prank-message').style.display = 'block';
+
+        // 3. Wait 3 more seconds so they can read it, then close the window
+        setTimeout(() => {
+          window.close();
+        }, 3000);
+
+      }, 15000);
+
+    }, 4000);
+  </script>
+</body>
+</html>
